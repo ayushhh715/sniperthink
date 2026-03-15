@@ -1,0 +1,304 @@
+.strategy-step {
+  padding: 2rem 0;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  perspective: 1000px;
+}
+
+.strategy-step.even .step-card {
+  margin-left: auto;
+  margin-right: 5%;
+}
+
+.strategy-step.odd .step-card {
+  margin-right: auto;
+  margin-left: 5%;
+}
+
+.step-card {
+  position: relative;
+  max-width: 700px;
+  width: 100%;
+  padding: 2.5rem;
+  background: rgba(20, 20, 35, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 24px;
+  backdrop-filter: blur(20px);
+  overflow: hidden;
+  cursor: default;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3);
+  transition: box-shadow 0.4s ease;
+}
+
+.step-card:hover {
+  box-shadow: 0 16px 60px rgba(0, 0, 0, 0.5);
+}
+
+.step-bg-orb {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  top: -80px;
+  right: -80px;
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+.step-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.step-icon-wrapper {
+  flex-shrink: 0;
+}
+
+.step-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.icon-emoji {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.step-meta {
+  flex: 1;
+}
+
+.step-number-badge {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: white;
+  margin-bottom: 0.5rem;
+}
+
+.step-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #fff;
+  margin: 0 0 0.25rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.step-subtitle {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.5);
+  margin: 0;
+  font-weight: 400;
+}
+
+.step-divider {
+  height: 2px;
+  border-radius: 2px;
+  margin: 1.25rem 0;
+  opacity: 0.4;
+}
+
+.step-description {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.step-highlights {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.highlight-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: background 0.3s ease;
+}
+
+.highlight-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.highlight-check {
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.highlight-text {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.expand-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  background: transparent;
+  border: 1px solid;
+  border-radius: 12px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.expand-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+.expanded-content {
+  overflow: hidden;
+}
+
+.expanded-inner {
+  padding-top: 1.5rem;
+}
+
+.expanded-text {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.65);
+  line-height: 1.7;
+  margin-bottom: 1.25rem;
+}
+
+.interest-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.85rem 2rem;
+  border: none;
+  border-radius: 14px;
+  color: white;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  letter-spacing: 0.01em;
+  transition: all 0.3s ease;
+}
+
+.step-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+}
+
+/* ── Responsive ────────────────────────────── */
+
+@media (max-width: 1024px) {
+  .strategy-step.even .step-card,
+  .strategy-step.odd .step-card {
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .step-card {
+    padding: 1.5rem;
+    border-radius: 18px;
+    max-width: 100%;
+    margin: 0 1rem;
+  }
+
+  .step-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .step-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+  }
+
+  .icon-emoji {
+    font-size: 1.5rem;
+  }
+
+  .step-title {
+    font-size: 1.4rem;
+  }
+
+  .step-highlights {
+    grid-template-columns: 1fr;
+  }
+
+  .step-description {
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
+  .step-bg-orb {
+    width: 200px;
+    height: 200px;
+    top: -50px;
+    right: -50px;
+  }
+
+  .expand-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .interest-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .strategy-step.even .step-card,
+  .strategy-step.odd .step-card {
+    margin: 0 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .step-card {
+    padding: 1.25rem;
+    border-radius: 14px;
+  }
+
+  .step-title {
+    font-size: 1.2rem;
+  }
+
+  .step-number-badge {
+    font-size: 0.6rem;
+    padding: 3px 10px;
+  }
+}
